@@ -11,7 +11,7 @@ jobs:
     name: Python SAST + Deps
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: Bandit scan
@@ -28,7 +28,7 @@ jobs:
     name: Node.js Audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: cd frontend && npm ci && npm audit --audit-level=high
@@ -42,7 +42,7 @@ jobs:
       DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
       API_KEY:     ${{ secrets.API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy
         run: |
           echo "✅ Security scan passed!"
